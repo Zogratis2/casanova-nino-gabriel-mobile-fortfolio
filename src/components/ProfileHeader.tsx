@@ -4,22 +4,24 @@ import { portfolioData } from '../data/portfolioData';
 
 export default function ProfileHeader() {
   const theme = useTheme();
-  
+
   if (!theme) {
     return null;
   }
-  
+
   const { colors } = theme;
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.card }]}>
+    <View style={styles.container}>
       <Image
-        source={portfolioData.photo}
+        source={{ uri: portfolioData.photo }}
         style={[styles.photo, { borderColor: colors.primary }]}
       />
+
       <Text style={[styles.name, { color: colors.text }]}>
         {portfolioData.name}
       </Text>
+
       <Text style={[styles.role, { color: colors.textSecondary }]}>
         {portfolioData.role}
       </Text>
@@ -35,25 +37,20 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     marginHorizontal: 16,
     marginTop: 16,
-    elevation: 4,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
   },
   photo: {
     width: 120,
     height: 120,
     borderRadius: 60,
-    marginBottom: 16,
     borderWidth: 3,
+    marginBottom: 16,
   },
   name: {
-    fontSize: 26,
+    fontSize: 24,
     fontWeight: '700',
-    marginBottom: 4,
   },
   role: {
-    fontSize: 16,
+    fontSize: 14,
+    marginTop: 4,
   },
 });
